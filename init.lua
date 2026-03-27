@@ -31,6 +31,7 @@ vim.pack.add ({
 	--telescope & harpoon 
 	{ src = 'https://github.com/nvim-telescope/telescope.nvim' },
 	{ src = 'https://github.com/nvim-lua/plenary.nvim' },
+	{ src = 'https://github.com/theprimeagen/harpoon' },
 })
 
 require('nvim-treesitter').install {
@@ -145,3 +146,16 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live gr
 vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
 
+
+
+vim.keymap.set("n", "<leader>a", ':lua require("harpoon.ui").toggle_quick_menu()<CR>')
+vim.keymap.set("n", "<leader>e", ':lua require("harpoon.mark").add_file()<CR>')
+--
+vim.keymap.set("n", "<leader>1", ':lua require("harpoon.ui").nav_file(1)<CR>')
+vim.keymap.set("n", "<leader>2", ':lua require("harpoon.ui").nav_file(2)<CR>')
+vim.keymap.set("n", "<leader>3", ':lua require("harpoon.ui").nav_file(3)<CR>')
+vim.keymap.set("n", "<leader>4", ':lua require("harpoon.ui").nav_file(4)<CR>')
+vim.keymap.set("n", "<leader>5", ':lua require("harpoon.ui").nav_file(5)<CR>')
+
+vim.keymap.set("n", "<C-j>", ':lua require("harpoon.ui").nav_next()<CR>')
+vim.keymap.set("n", "<C-k>", ':lua require("harpoon.ui").nav_prev()<CR>')
