@@ -10,6 +10,7 @@ vim.opt.sidescrolloff = 10
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.ignorecase = true
+vim.opt.winborder = 'rounded'
 
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.api.nvim_set_keymap("i", "jj", "<Esc>", { noremap = false })
@@ -184,5 +185,12 @@ require("blink.cmp").setup({
 	sources = {
 		default = { 'lsp', 'path', 'snippets', 'buffer' },
 	},
+	menu = {
+		border = "rounded",  -- Adds rounded border to completion menu
+		draw = { gap = 2 },  -- Adds spacing between menu items
+	},
 	fuzzy = { implementation = "prefer_rust" }
 })
+-- Set after your theme and blink.cmp are loaded
+vim.api.nvim_set_hl(0, 'BlinkCmpMenuSelection', { bg = '#3c3836' })   -- Gruvbox dark gray for selection
+vim.api.nvim_set_hl(0, 'BlinkCmpLabelMatch', { fg = '#fabd2f', bold = true }) -- Gruvbox yellow for matching text
